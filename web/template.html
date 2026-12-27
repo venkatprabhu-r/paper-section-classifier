@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Classify a research paragraph · CoDiet-Gold</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#112c3a;--quiet:#48606a;--line:#ccdadc;--ink:#41478a;--bg:#f2f3ff;--accent:#dfddff}
+body{margin:0;font:16px/1.52 system-ui,sans-serif;background:#f7f9f8;color:var(--navy)}
+header,main,footer{max-width:1120px;margin:0 auto;padding:0 36px}
+header{display:flex;justify-content:space-between;align-items:center;margin-top:28px;margin-bottom:38px;color:var(--quiet);font-size:14px}
+.brand{display:flex;gap:12px;align-items:center;font-size:16px;color:var(--navy);font-weight:650}
+header svg{color:var(--ink)}
+.status{display:flex;align-items:center;gap:8px}
+.status:before{content:"";height:8px;width:8px;border-radius:100%;background:#11846f}
+h1{font:normal clamp(38px,5vw,58px)/1.08 Georgia,serif;margin:10px 0 12px;letter-spacing:-1.75px}
+h2,.eyebrow{margin:0;color:var(--ink);font-size:12px;font-weight:750;letter-spacing:1.5px;text-transform:uppercase}
+p{margin:0 0 12px}.lead{color:var(--quiet);font-size:17px;margin-bottom:27px}
+.workspace{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:white;border-radius:15px;overflow:hidden;box-shadow:0 5px 20px #22384406}
+section{padding:25px 26px;min-width:0}
+section+section{border-left:1px solid var(--line);background:var(--bg)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+button,select,textarea{font:inherit;color:inherit}
+select,button{padding:8px 12px;background:#fff;border-radius:7px;border:1px solid var(--line);font-size:14px;cursor:pointer}
+select{max-width:100%;font-weight:550}
+button{font-weight:610}button:hover,select:hover{border-color:var(--ink)}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+textarea{display:block;resize:vertical;min-height:158px;line-height:1.56;width:100%;background:#fff;border:1px solid #b8c8cc;border-radius:9px;margin:15px 0 12px;padding:13px 15px}
+#go{background:var(--ink);color:white;border-color:var(--ink);padding:10px 20px}
+#go:hover{filter:brightness(.87)}
+small{font-size:13px;color:var(--quiet)}
+#results{overflow-wrap:anywhere}
+.big{font:normal 29px/1.2 Georgia,serif;margin:18px 0 10px}
+.passage{line-height:1.85;margin:0 0 13px;white-space:pre-wrap;max-height:212px;overflow:auto}
+mark{background:var(--accent);color:var(--navy);border-radius:3px;padding:1px 0;font-weight:650}
+.entry{font-size:14px;padding:7px 0;border-top:1px solid #183d4826;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.entry span{font:13px monospace;white-space:nowrap}
+.scroll{max-height:180px;overflow:auto}
+.row.actions{margin-top:10px}.row.actions button{font-size:13px;background:#ffffffad}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:52px;padding:27px 27px 20px}
+.explain p{color:var(--quiet);font-size:14px;margin:8px 0 0}
+footer{font-size:13px;color:var(--quiet);margin-bottom:25px}
+footer .row{padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:790px){header,main,footer{padding:0 16px}header{margin:18px 0 32px}.brand{gap:8px;font-size:14px}.status{font-size:12px}.workspace,.explain{grid-template-columns:1fr}section{padding:18px}section+section{border-top:1px solid var(--line);border-left:0}.explain{gap:20px;padding:20px 4px}.lead{font-size:16px}.big{font-size:25px}}
+</style>
+<header><div class="brand"><svg width="33" height="33" viewBox="0 0 33 33" fill="none" aria-hidden="true"><rect width="33" height="33" rx="8" fill="currentColor"/><path stroke="white" stroke-width="2" d="M7 10H26M7 16H15M7 22H21"/><path stroke="white" stroke-width="4" d="M18 16H26"/></svg>CoDiet-Gold <span style="font-weight:400">/ 02</span></div><span class="status">Runs offline</span></header>
+<main>
+<div class="eyebrow">Multinomial Naive Bayes</div>
+<h1>Classify a research paragraph</h1>
+<p class="lead">Find the most likely section of a biomedical paper and see which words influenced the choice.</p>
+<div class="workspace">
+<section>
+<div class="row"><h2><label for="input">Research text</label></h2><select id="examples" aria-label="Choose a fictional example"></select></div>
+<textarea id="input" placeholder="Paste a paragraph in English" spellcheck="false" maxlength="4000" autocomplete="off"></textarea>
+<div class="row"><small id="length"></small><div><button id="clear">Clear</button> <button id="go">Classify</button></div></div>
+</section>
+<section>
+<div class="row"><h2>Predicted section</h2></div>
+<div id="results" role="status" aria-live="polite"></div>
+</section>
+</div>
+<div class="explain"><div><h2>How it works</h2><p>The model adds a score for each recognised word. The numbers show how much each word favours the predicted section over the runner-up, in natural log units.</p></div>
+<div><h2>What to check</h2><p>The training labels came from article headings. Short snippets and passages that mix background with interpretation can be difficult to classify. The scores are not probabilities.</p></div></div>
+<noscript>Enable JavaScript in a modern browser to run the local model.</noscript>
+</main>
+<footer><div class="row"><span>Venkatprabhu R &nbsp; / &nbsp; Biomedical NLP</span><span>Research demo · CoDiet corpus v1.0 · Lain &amp; Posma</span></div></footer>
+<script type="application/json" id="weights">%%MODEL%%</script>
+<script>
+'use strict';
+%%LOGIC%%
+const el = id => document.getElementById(id);
+const fitted = JSON.parse(el('weights').textContent);
+const input = el('input'), output = el('results'), menu = el('examples');
+const samples = [["Study design","Participants provided written informed consent before enrolment. Trained staff measured height and weight at baseline. Dietary intake was assessed using a food frequency questionnaire. We used logistic regression to estimate odds ratios and adjusted for age, sex and smoking status."],["Study findings","Among the 420 participants, 218 (52%) were women. Mean age was 54 years. Compared with the lowest quartile, the highest quartile had significantly lower mean weight and lower fasting glucose levels. The difference remained significant after adjustment for age and sex."],["Interpretation","Our findings are consistent with previous studies showing a similar association. A major limitation of our study is the use of self-reported dietary intake, which may have introduced recall bias. Further studies are needed to confirm these findings in other populations."],["Background","The prevalence of childhood obesity has increased worldwide in recent decades. Childhood obesity is a major public health problem and a risk factor for several chronic diseases. However, little is known about the relationship between dietary patterns and obesity in adolescents."]];
+const write = (tag, name, text, parent=output) => {
+  const node = document.createElement(tag);
+  node.className = name;
+  node.textContent = text;
+  parent.append(node);
+  return node;
+};
+function render(text) {
+  const result=predict(fitted,text);
+  if (!result.label) {
+    write('div','big','No recognised words');
+    write('p','passage','Try a longer paragraph from an English biomedical paper.');
+    return;
+  }
+  write('div','big',result.label);
+  write('small','','Runner-up: '+result.runner_up+'  ·  '+result.known_tokens+' recognised words');
+  const list=write('div','scroll','');
+  for (const item of result.words_favouring_prediction) {
+    const row=write('div','entry',item.word,list);
+    write('span','','+'+item.contribution.toFixed(3),row);
+  }
+  if (!result.words_favouring_prediction.length) write('small','','The class prior favoured this prediction.');
+  if (text.trim().length<220) write('small','','This sample is shorter than the training passages.');
+}
+function count() { el('length').textContent = input.value.length.toLocaleString('en-US') + ' / 4,000'; }
+function run() {
+  count(); output.replaceChildren();
+  if (!input.value.trim()) { write('p','big','Add some text to begin.'); return; }
+  render(input.value);
+}
+function choose() { if(menu.value!=='custom') { input.value=samples[Number(menu.value)][1]; run(); } }
+samples.forEach(([label],i)=>menu.add(new Option(label,String(i))));
+menu.add(new Option('Your text','custom'));
+menu.onchange=()=>{if(menu.value==='custom')el('clear').click();else choose();};
+input.oninput=()=>{menu.value='custom';count();output.replaceChildren();write('p','big',input.value.trim()?'Select “Classify” to update.':'Add some text to begin.');};
+input.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')run();};
+el('go').onclick=run;
+el('clear').onclick=()=>{input.value='';menu.value='custom';run();input.focus();};
+choose();
+</script>
+</html>

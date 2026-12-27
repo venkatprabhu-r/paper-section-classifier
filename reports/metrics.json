@@ -1,0 +1,177 @@
+{
+  "source": "CoDiet-Gold-public v1.0, Lain & Posma, doi:10.5281/zenodo.17610205",
+  "sha256": "7f78355c42c6ce45f6ef575921477dda092052520a0495e55452c01bdfdbfa58",
+  "seed": 20261214,
+  "split_unit": "paper",
+  "min_characters": 220,
+  "min_tokens": 25,
+  "min_training_papers_per_word": 10,
+  "vocabulary_size": 5753,
+  "deduplication": "5-word shingle Jaccard >= 0.80, training first",
+  "labels_from": "BioC iao_name_0 section metadata, not manual passage labels",
+  "training": {
+    "papers_assigned": 405,
+    "papers_with_passages": 401,
+    "passages": 11561,
+    "excluded_passages": {
+      "other_section": 2932,
+      "too_short": 765,
+      "near_duplicate": 1
+    },
+    "labels": {
+      "Introduction": 1663,
+      "Methods": 4120,
+      "Results": 2960,
+      "Discussion": 2818
+    }
+  },
+  "validation": {
+    "papers_assigned": 45,
+    "papers_with_passages": 45,
+    "passages": 1245,
+    "excluded_passages": {
+      "other_section": 377,
+      "too_short": 64
+    },
+    "labels": {
+      "Introduction": 178,
+      "Methods": 419,
+      "Results": 307,
+      "Discussion": 341
+    }
+  },
+  "matrix_orientation": "Rows are source labels, columns are predictions",
+  "matrix_labels": [
+    "Introduction",
+    "Methods",
+    "Results",
+    "Discussion"
+  ],
+  "majority_baseline": {
+    "label": "Methods",
+    "accuracy": 0.336546,
+    "macro_f1": 0.125901,
+    "correct": 419,
+    "abstained": 0,
+    "abstained_by_label": {},
+    "per_class": {
+      "Introduction": {
+        "support": 178,
+        "predicted": 0,
+        "precision": 0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "Methods": {
+        "support": 419,
+        "predicted": 1245,
+        "precision": 0.336546,
+        "recall": 1.0,
+        "f1": 0.503606
+      },
+      "Results": {
+        "support": 307,
+        "predicted": 0,
+        "precision": 0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "Discussion": {
+        "support": 341,
+        "predicted": 0,
+        "precision": 0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        178,
+        0,
+        0
+      ],
+      [
+        0,
+        419,
+        0,
+        0
+      ],
+      [
+        0,
+        307,
+        0,
+        0
+      ],
+      [
+        0,
+        341,
+        0,
+        0
+      ]
+    ]
+  },
+  "multinomial_nb": {
+    "accuracy": 0.8249,
+    "macro_f1": 0.80722,
+    "correct": 1027,
+    "abstained": 0,
+    "abstained_by_label": {},
+    "per_class": {
+      "Introduction": {
+        "support": 178,
+        "predicted": 196,
+        "precision": 0.683673,
+        "recall": 0.752809,
+        "f1": 0.716578
+      },
+      "Methods": {
+        "support": 419,
+        "predicted": 415,
+        "precision": 0.925301,
+        "recall": 0.916468,
+        "f1": 0.920863
+      },
+      "Results": {
+        "support": 307,
+        "predicted": 287,
+        "precision": 0.84669,
+        "recall": 0.791531,
+        "f1": 0.818182
+      },
+      "Discussion": {
+        "support": 341,
+        "predicted": 347,
+        "precision": 0.766571,
+        "recall": 0.780059,
+        "f1": 0.773256
+      }
+    },
+    "confusion_matrix": [
+      [
+        134,
+        16,
+        0,
+        28
+      ],
+      [
+        7,
+        384,
+        21,
+        7
+      ],
+      [
+        4,
+        14,
+        243,
+        46
+      ],
+      [
+        51,
+        1,
+        23,
+        266
+      ]
+    ]
+  }
+}
